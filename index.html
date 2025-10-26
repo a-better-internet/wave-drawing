@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Wave Drawing</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="app">
+  <header class="topbar">
+    <h1>Sketch→Wave</h1>
+    <div class="state">
+      <span id="ctxState" aria-live="polite">stopped</span>
+    </div>
+  </header>
+
+  <section class="visuals" aria-label="Sketch surface">
+    <div class="canvas-wrap">
+      <canvas id="sketch" aria-label="Draw waveform here"></canvas>
+      <div class="canvas-tools">
+        <button id="clearBtn" class="btn" title="Clear drawing (⌫)">Clear</button>
+        <button id="smoothBtn" class="btn" title="Smooth the curve">Smooth</button>
+        <button id="invertBtn" class="btn" title="Invert vertical polarity">Invert</button>
+        <label class="chk"><input type="checkbox" id="liveUpdate" checked> Live update</label>
+        <label class="chk"><input type="checkbox" id="normalize" checked> Normalize</label>
+        <label class="seed">
+          Seed:
+          <select id="seedSelect">
+            <option value="sine">Sine</option>
+            <option value="triangle">Triangle</option>
+            <option value="saw">Saw</option>
+            <option value="square">Square</option>
+            <option value="flat">Flat</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <canvas id="wavePreview" class="preview" aria-label="Wave preview"></canvas>
+  </section>
+
+  <section class="controls" aria-label="Audio controls">
+    <div class="row">
+      <button id="startBtn" class="btn primary">Start</button>
+      <button id="stopBtn" class="btn">Stop</button>
+      <button id="panicBtn" class="btn danger" title="Hard reset audio graph">Panic</button>
+    </div>
+    <div class="row sliders">
+      <label class="ctrl">
+        <span>Frequency</span>
+        <input type="range" id="freq" min="20" max="2000" value="220" step="1">
+        <output id="freqVal">220 Hz</output>
+      </label>
+      <label class="ctrl">
+        <span>Gain</span>
+        <input type="range" id="gain" min="0" max="1" value="0.2" step="0.01">
+        <output id="gainVal">0.20</output>
+      </label>
+      <label class="ctrl">
+        <span>Smoothness</span>
+        <input type="range" id="smooth" min="0" max="1" value="0.15" step="0.01">
+        <output id="smoothVal">0.15</output>
+      </label>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <small>Draw a single-cycle shape above. Enable “Live update” to hear changes as you sketch. Best viewed in Chrome.</small>
+  </footer>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
