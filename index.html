@@ -22,7 +22,7 @@
       <canvas id="sketch" aria-label="Draw waveform here"></canvas>
       <div class="canvas-tools">
         <button id="clearBtn" class="btn" title="Clear drawing (⌫)">Clear</button>
-        <button id="smoothBtn" class="btn" title="Smooth the curve">Smooth</button>
+        <button id="smoothBtn" class="btn" title="Apply current smoothness">Smooth</button>
         <button id="invertBtn" class="btn" title="Invert vertical polarity">Invert</button>
         <label class="chk"><input type="checkbox" id="liveUpdate" checked> Live update</label>
         <label class="chk"><input type="checkbox" id="normalize" checked> Normalize</label>
@@ -39,6 +39,38 @@
       </div>
     </div>
     <canvas id="wavePreview" class="preview" aria-label="Wave preview"></canvas>
+  </section>
+
+  <section class="analysis" aria-label="Harmonics analysis and education">
+    <div class="row">
+      <div class="col">
+        <h2 class="h">Harmonics Spectrum</h2>
+        <canvas id="spectrum" class="spectrum" aria-label="Harmonics spectrum"></canvas>
+        <div class="micro">
+          <label class="ctrl micro">
+            <span>Show first N harmonics</span>
+            <input type="range" id="showHarmonics" min="4" max="64" step="1" value="32">
+            <output id="showHarmonicsVal">32</output>
+          </label>
+        </div>
+      </div>
+      <div class="col">
+        <h2 class="h">Ear Training</h2>
+        <div class="row micro">
+          <label class="ctrl micro">
+            <span>Solo harmonic (0 = off)</span>
+            <input type="range" id="soloHarm" min="0" max="32" step="1" value="0">
+            <output id="soloHarmVal">0</output>
+          </label>
+          <label class="ctrl micro">
+            <span>Solo level</span>
+            <input type="range" id="soloLevel" min="0" max="1" step="0.01" value="0.5">
+            <output id="soloLevelVal">0.50</output>
+          </label>
+        </div>
+        <small class="muted">Tip: set Solo harmonic to 1 for fundamental, 2 for the octave, 3 for perfect fifth above the octave, etc.</small>
+      </div>
+    </div>
   </section>
 
   <section class="controls" aria-label="Audio controls">
@@ -64,6 +96,20 @@
         <output id="smoothVal">0.15</output>
       </label>
     </div>
+  </section>
+
+  <section class="io" aria-label="Save and load waveform">
+    <h2 class="h">Save / Load</h2>
+    <div class="row">
+      <button id="exportCSV" class="btn">Export CSV</button>
+      <button id="exportJSON" class="btn">Export JSON</button>
+      <button id="exportWAV" class="btn">Export WAV (1 s)</button>
+      <label class="btn file">
+        Import CSV
+        <input type="file" id="importCSV" accept=".csv,text/csv">
+      </label>
+    </div>
+    <small class="muted">CSV/JSON export the single-cycle values (−1..+1). WAV renders a 1‑second tone by looping your single cycle.</small>
   </section>
 
   <footer class="foot">
